@@ -2,7 +2,7 @@
 
 Regenerates results/entry_diameters.csv, which backs the manuscript's statement
 that block-scale entry sets span a median 55-91 m (Section III-C, "the
-granularity of door-level service") and is checked by audit_numbers_tnse.py.
+granularity of door-level service") and is checked by audit_numbers.py.
 
 The entry set is the same object used everywhere else: the k street nodes
 nearest the demand's snapped node, found on the metric projection of lon/lat

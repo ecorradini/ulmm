@@ -10,3 +10,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Route ensembles written by code/index_envelope.py (47 MB; regenerate, do not commit)
+/results/index_envelope_routes.pkl

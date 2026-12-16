@@ -1,0 +1,5 @@
+config,scope,index,n,base_k1,auc,ap_spof,safe_cov,spearman,median_k1,median_k2plus,share_k1_ge2,share_k1_gt1,max_k1,le_count,n_capped,count_mismatch_vs_overlap_script,rows_compared
+single,all,li_path_size,1804,0.4074,0.5143,0.4081,0.0112,0.0704,1.0,1.0,0.0082,0.4721,2.4601,1,0,0,3536
+single,non_colocated,li_path_size,1770,0.4153,0.5225,0.4209,0.0116,0.1055,1.0,1.0,0.0082,0.4721,2.4601,1,0,0,3536
+multi,all,li_path_size,1819,0.1319,0.4982,0.1254,0.026,0.0274,1.0129,1.0,0.0042,0.5542,2.104,1,0,0,3536
+multi,non_colocated,li_path_size,1764,0.1361,0.5081,0.1319,0.0269,0.0815,1.0129,1.0,0.0042,0.5542,2.104,1,0,0,3536

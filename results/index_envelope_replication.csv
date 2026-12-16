@@ -1,0 +1,13 @@
+check,value
+rows_new,3623.0
+rows_old,3623.0
+rows_matched,4309.0
+max_abs_dev_expH,4.440892098500626e-16
+max_abs_dev_rpe_prime,1.8374167298773614e-08
+max_abs_dev_Li_div,7.187271888753344e-09
+max_abs_dev_D,0.0
+max_abs_dev_Deng_pm,0.0
+max_abs_dev_kappa,0.0
+envelope_rows_matched,22896.0
+envelope_rows_old,17934.0
+envelope_D_mismatches,0.0

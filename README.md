@@ -1,9 +1,16 @@
 # Access redundancy κ — code and data
 
-Reproduction package for *Route-Diversity Indices Cannot Certify Access Redundancy:
-Theory and a Five-City Audit* (IEEE TNSE submission; supersedes earlier drafts titled
-"…An Exact Max-Flow Resilience Measure and the Misranking of Route-Diversity Indices"
-and "…What Route-Diversity Indices Cannot Certify").
+Reproduction package for *Diversity Indices Do Not Measure Route Redundancy: An Audit
+Against Exact Disjoint-Route Counts on Five City Street Networks* (submitted to Networks and
+Spatial Economics; supersedes earlier drafts under previous titles).
+
+> **Numbering.** The package grew over several drafts. Table, section and proposition
+> numbers quoted in the lists below and in the script docstrings (for example "Table 5",
+> "Table XII", "§V-E.1", "Proposition 8") are those of the draft in which each script was
+> added, not of the current manuscript. The section "Where each table of the current
+> manuscript comes from" at the end of this file gives the present correspondence, and
+> `code/audit_numbers.py` recomputes every value printed in the current manuscript from
+> the shipped CSVs.
 
 The access redundancy `κ(d)` of a demand `d` is the maximum number of edge-disjoint directed
 paths from `d` to an access set on a friction-aware street substrate; by Menger's theorem it
@@ -90,7 +97,7 @@ standalone run). A small per-process cache is created under `cache/` on first ru
 only the route-diversity baselines (van profile).
 
 
-## Revision additions (TNSE version)
+## Revision additions
 
 New scripts (in `code/`), all runnable offline from the cached data except the closure
 download:
@@ -109,8 +116,8 @@ download:
     extract (**§V-E.2**). The archived snapshot (2026-07-19) ships in
     `data/cache_closures/`; per-demand κ + named min-cut edges on the external extract
     are persisted to `results/external_perdemand_kappa.csv`.
-19. `audit_numbers.py`, `audit_numbers_tnse.py` — number audits: every hand-transcribed
-    manuscript value is recomputed from its source CSV (170 + 338 checks; both must exit 0).
+19. `audit_numbers.py` — number audit: every hand-transcribed manuscript value is
+    recomputed from its source CSV (518 checks in the current version; must exit 0).
 
 Reporting conventions: pooled shares weight cities by **demand mass** (New York City
 carries ≈44% of the pooled weight; equal-city pooling would put the pooled
@@ -119,12 +126,14 @@ alternative once); co-located zones (entry node coincides with an access anchor)
 the redundant class (85 zones at k=3, 5.5% of pooled weight; the code's `KCAP=50` display
 cap corresponds to this convention).
 
-## Certification-frontier additions (current TNSE version)
+## Certification-frontier additions
 
-The theoretical core of the current version is the **certification frontier**: the least
-budget `B*_r(d) = min{B : κ(G^(B)) ≥ r}` whose sub-network already carries `r` disjoint
-routes is both necessary and sufficient for a budget-local generator to certify redundancy
-`r` (Proposition 8). These scripts produce every number behind it.
+These scripts concern the **certification frontier**, which the current manuscript calls
+the certification horizon: the least budget `B*_r(d) = min{B : κ(G^(B)) ≥ r}` whose
+sub-network already carries `r` disjoint routes is both necessary and sufficient for a
+budget-local generator to certify redundancy `r` (Proposition 8 of the draft in which they
+were added; the proposition "The horizon is necessary and sufficient" in the current
+manuscript). They produce every number behind it.
 
 20. `certificate_envelope.py` — completeness envelope of the certificate `D` across
     generator families and budgets (IPSP ρ∈{4,1.25}, exact Yen, ε-budgets × K∈{3,5,15};
@@ -154,10 +163,55 @@ routes is both necessary and sufficient for a budget-local generator to certify 
     (keyless: streams the ACS table-based summary files).
 28. `entry_diameters.py` — per-city entry-set spatial diameter by `k` (the 55–91 m span
     quoted for block scale).
-29. `check_build.py` — build gates for the manuscript itself (page budget, abstract
-    length, embedded fonts, no overfull boxes, references ending on page 10).
 
-Run the audits last: `python code/audit_numbers.py` and `python code/audit_numbers_tnse.py`
-must both report zero failures. On a fresh clone the five `INST` checks report `INFO`
-rather than a value, because they read the collapsed-graph cache that the pipeline builds
-on first run; everything else is checked against the shipped CSVs.
+## Published-index audit (current version)
+
+The current manuscript tests published route-diversity indices against the exact count.
+The scripts below compute each index as its source defines it, on the same 1,822 sampled
+demands (the four smaller cities in full and 250 New York City zones, seed 7) and with
+the labels of `results/kappa_perdemand.csv` (single entry) and
+`results/reanchor_perdemand.csv` (multi-entry).
+
+29. `index_published.py` — effective routes of Xu et al. (2018) with elongation
+    threshold 1.4, number of shortest paths (Deng and Wu, 2024), and the DiverCity score
+    of Cornacchia et al. → `results/index_published_{perdemand,summary}.csv`.
+30. `index_overlap_count.py` — overlap-penalized route count of Chan et al. (2021) on the
+    reasonable routes within 1.5 times the shortest cost →
+    `results/index_overlap_{perdemand,summary}.csv`.
+31. `index_pathsize.py` — path-size count of Li, Teng and Wang (2024) on the same
+    reasonable routes → `results/index_pathsize_{perdemand,summary}.csv`. It checks that
+    the route sets coincide with those of `index_overlap_count.py`.
+32. `index_envelope.py` — route ensembles over a grid of generators and budgets, used to
+    compare the disjoint-subfamily statistic `D`, the max flow on the union of the routes
+    `U`, and the mean dissimilarity on identical ensembles. It writes
+    `results/index_envelope_routes.pkl` (47 MB, not shipped: regenerate it by running the
+    script).
+33. `index_envelope_analysis.py` — reads that file and writes
+    `results/index_envelope_{replication,temperature,grid,union,length}.csv`, which are
+    shipped.
+
+Scripts 29 to 32 need the street-network caches described under *Data availability*;
+the audit needs only the CSVs in `results/`.
+
+## Where each table of the current manuscript comes from
+
+| Current manuscript | Source files in `results/` |
+| --- | --- |
+| Table 1 (instances and computing time of the exact count) | `reanchor_summary.csv` |
+| Table 2 (weighted access redundancy) | `reanchor_summary.csv`, `reanchor_perdemand.csv` |
+| Table 3 (indices against the exact count) | `misranking_multientry_summary.csv`, `index_published_*`, `index_overlap_*`, `index_pathsize_*`, `index_envelope_temperature.csv` |
+| Table 4 (`D` and the best index across generators and budgets) | `index_envelope_grid.csv` |
+| Supplement, anchoring-granularity sweep | `ksweep_summary.csv`, `ksweep_perdemand.csv` |
+| Supplement, access-density sweep | `density_curve.csv` |
+| Supplement, Monte Carlo exponents | `reliability_mc.csv`, `reliability_mc_amsterdam.csv` |
+| Supplement, healthcare instantiation | `kappa_healthcare_summary.csv` |
+| Supplement, published indices and their robustness | `index_published_*`, `index_overlap_*`, `index_pathsize_*` |
+| Supplement, scale of the Gibbs weights | `index_envelope_temperature.csv` |
+| Supplement, union flow against `D` | `index_envelope_union.csv` |
+| Held-out New York City validation | `external_spof*.csv`, `closure_*.csv` |
+
+## Verifying the reported numbers
+
+Run the audit last: `python code/audit_numbers.py` must report zero failures (518 checks
+pass on the shipped CSVs; a few further lines are informational). It needs only `numpy`
+and `pandas` and none of the street-network caches.

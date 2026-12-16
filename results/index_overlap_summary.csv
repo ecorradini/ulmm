@@ -1,0 +1,13 @@
+config,scope,index,n,base_k1,auc,ap_spof,safe_cov,spearman,median_k1,median_k2plus,share_k1_ge2,n_capped,count_mismatch_vs_published_script,rows_compared
+single,all,n_reasonable,1804,0.4074,0.4897,0.4013,0.0009,0.0208,1.0,1.0,0.4721,0,0,3623
+single,all,chan_unordered,1804,0.4074,0.5224,0.4195,0.0281,0.0161,1.0,1.0,0.0,0,0,3623
+single,all,chan_ordered,1804,0.4074,0.5323,0.4252,0.0122,0.0321,1.0,1.0,0.0,0,0,3623
+single,non_colocated,n_reasonable,1770,0.4153,0.4971,0.4135,0.001,0.0531,1.0,1.0,0.4721,0,0,3623
+single,non_colocated,chan_unordered,1770,0.4153,0.5226,0.4269,0.029,0.0164,1.0,1.0,0.0,0,0,3623
+single,non_colocated,chan_ordered,1770,0.4153,0.5264,0.4297,0.0126,0.007,1.0,1.0,0.0,0,0,3623
+multi,all,n_reasonable,1819,0.1319,0.441,0.1178,0.0025,-0.0492,2.0,1.0,0.5542,0,0,3623
+multi,all,chan_unordered,1819,0.1319,0.5702,0.1628,0.0253,0.0631,1.0,1.0,0.0,0,0,3623
+multi,all,chan_ordered,1819,0.1319,0.5814,0.1694,0.0133,0.1042,0.368,1.0,0.0,0,0,3623
+multi,non_colocated,n_reasonable,1764,0.1361,0.4488,0.1234,0.0026,-0.0019,2.0,1.0,0.5542,0,0,3623
+multi,non_colocated,chan_unordered,1764,0.1361,0.5705,0.1665,0.0262,0.0682,1.0,1.0,0.0,0,0,3623
+multi,non_colocated,chan_ordered,1764,0.1361,0.5753,0.1714,0.0138,0.0695,0.368,1.0,0.0,0,0,3623
